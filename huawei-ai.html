@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华小AI - 抢先版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Abel', 'Noto Sans SC', 'Noto Sans JP', sans-serif;
+            width: 375px;
+            height: 812px;
+            margin: 0 auto;
+            background: #f2f4ff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background gradients */
+        .background {
+            position: absolute;
+            inset: 0;
+            background: #f2f4ff;
+        }
+
+        .background::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(256.13deg, rgba(209, 220, 255, 0.8) 1.69%, rgba(209, 220, 255, 0) 50.77%);
+            mix-blend-mode: multiply;
+        }
+
+        .background::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(99.59deg, rgba(232, 229, 255, 0.9) 4.35%, rgba(232, 229, 255, 0) 27.05%);
+            mix-blend-mode: multiply;
+        }
+
+        /* Status bar */
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 375px;
+            height: 44px;
+            z-index: 100;
+        }
+
+        .time {
+            position: absolute;
+            left: 21px;
+            top: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .status-icons {
+            position: absolute;
+            right: 14px;
+            top: 12px;
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .signal-icon, .wifi-icon, .battery-icon {
+            width: 17px;
+            height: 12px;
+        }
+
+        /* Top navigation */
+        .top-nav {
+            position: absolute;
+            top: 44px;
+            left: 0;
+            width: 375px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 100;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .back-icon {
+            background: url('https://www.figma.com/api/mcp/asset/85bf37a2-c389-44fe-943f-a4b5a89d05eb') center/contain no-repeat;
+        }
+
+        .notification-icon {
+            background: url('https://www.figma.com/api/mcp/asset/fe0465ba-25d7-4fba-b706-21f87a732930') center/contain no-repeat;
+        }
+
+        /* Title with badge */
+        .title-container {
+            position: absolute;
+            top: 57px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            z-index: 100;
+        }
+
+        .title {
+            font-size: 16px;
+            font-weight: 400;
+            color: #222;
+            line-height: 22px;
+        }
+
+        .badge {
+            background: linear-gradient(166.07deg, rgb(153, 122, 222) 43.89%, rgb(49, 13, 128) 127.82%);
+            border-radius: 4px 4px 4px 0;
+            padding: 2px 6px;
+            font-size: 8px;
+            color: white;
+            line-height: 10px;
+        }
+
+        /* Main content */
+        .main-content {
+            position: absolute;
+            top: 182px;
+            left: 16px;
+            width: 343px;
+            height: 300px;
+        }
+
+        /* Logo section */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 8px;
+            background: url('https://www.figma.com/api/mcp/asset/31effe02-b259-4bc3-bb2d-939500765505') center/contain no-repeat;
+            filter: drop-shadow(0px 1px 12px rgba(138, 93, 249, 0.2));
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            line-height: 20px;
+            color: #222;
+            padding: 0 16px;
+            text-align: center;
+        }
+
+        /* Suggestions section */
+        .suggestions-section {
+            margin-top: 50px;
+        }
+
+        .suggestions-title {
+            font-size: 14px;
+            line-height: 20px;
+            color: #222;
+            margin-bottom: 12px;
+        }
+
+        .suggestion-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .suggestion-chip {
+            background: white;
+            border-radius: 17px;
+            padding: 8.5px 16px;
+            font-size: 12px;
+            line-height: 17px;
+            color: #222;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .suggestion-chip:hover {
+            background: #f5f5f5;
+            transform: translateY(-1px);
+        }
+
+        /* Bottom gradient */
+        .bottom-gradient {
+            position: absolute;
+            bottom: 104px;
+            left: 0;
+            width: 375px;
+            height: 46px;
+            background: linear-gradient(to bottom, #ecebff, rgba(237, 236, 255, 0));
+            transform: scaleY(-1);
+        }
+
+        /* Bottom bar */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 375px;
+            height: 104px;
+            background: linear-gradient(to bottom, #ecebff, #edecff);
+        }
+
+        /* Home indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background: #222;
+            border-radius: 100px;
+        }
+
+        /* Main button */
+        .main-button {
+            position: absolute;
+            bottom: 46px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 343px;
+            height: 52px;
+            background: white;
+            border-radius: 26px;
+            box-shadow: 0px 4px 20px rgba(138, 93, 249, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .main-button:active {
+            transform: translateX(-50%) scale(0.98);
+        }
+
+        .button-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .keyboard-icon {
+            width: 24px;
+            height: 24px;
+            background: url('https://www.figma.com/api/mcp/asset/98f7b229-5eb1-4bef-b066-85b699e8af1a') center/contain no-repeat;
+        }
+
+        .divider {
+            width: 1px;
+            height: 16px;
+            background: #e0e0e0;
+        }
+
+        .button-text {
+            font-size: 16px;
+            line-height: 22px;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="time">9:41</div>
+        <div class="status-icons">
+            <div class="signal-icon"></div>
+            <div class="wifi-icon"></div>
+            <div class="battery-icon"></div>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="nav-icon back-icon"></div>
+        <div class="nav-icon notification-icon"></div>
+    </div>
+
+    <!-- Title with Badge -->
+    <div class="title-container">
+        <span class="title">华小AI</span>
+        <span class="badge">抢先版</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo"></div>
+            <p class="welcome-text">
+                Hi，我可以帮您推荐/查找酒店、取送物品、续住酒店、购买早餐、呼叫清洁等等，欢迎问我各种问题哦
+            </p>
+        </div>
+
+        <!-- Suggestions Section -->
+        <div class="suggestions-section">
+            <p class="suggestions-title">试试这样问</p>
+
+            <div class="suggestion-row">
+                <div class="suggestion-chip">周围的推荐酒店</div>
+                <div class="suggestion-chip">上海400元酒店推荐</div>
+                <div class="suggestion-chip">我要续住</div>
+            </div>
+
+            <div class="suggestion-row">
+                <div class="suggestion-chip">买早餐</div>
+                <div class="suggestion-chip">我要购买早餐</div>
+                <div class="suggestion-chip">电视机怎么投屏</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar">
+        <!-- Home Indicator -->
+        <div class="home-indicator"></div>
+    </div>
+
+    <!-- Main Button -->
+    <div class="main-button">
+        <div class="button-content">
+            <div class="keyboard-icon"></div>
+            <div class="divider"></div>
+            <span class="button-text">按住说话</span>
+        </div>
+    </div>
+
+    <script>
+        // Add click handlers for suggestion chips
+        document.querySelectorAll('.suggestion-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                console.log('Clicked:', this.textContent);
+                // Add your logic here
+            });
+        });
+
+        // Add press and hold functionality for main button
+        const mainButton = document.querySelector('.main-button');
+        let pressTimer;
+
+        mainButton.addEventListener('mousedown', function() {
+            pressTimer = setTimeout(() => {
+                console.log('Voice recording started');
+                // Add voice recording logic here
+            }, 100);
+        });
+
+        mainButton.addEventListener('mouseup', function() {
+            clearTimeout(pressTimer);
+            console.log('Voice recording stopped');
+            // Add voice recording stop logic here
+        });
+
+        mainButton.addEventListener('mouseleave', function() {
+            clearTimeout(pressTimer);
+        });
+    </script>
+</body>
+</html>

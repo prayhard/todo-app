@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run build:*)",
+      "mcp__figma__get_screenshot",
+      "mcp__figma__get_design_context",
+      "Bash(npm install papaparse)",
+      "Bash(npm install --save-dev @types/papaparse)",
+      "Bash(timeout:*)",
+      "Bash(git clone:*)",
+      "Bash(npx skills add:*)",
+      "WebFetch(domain:skills.sh)",
+      "Bash(curl:*)",
+      "Bash(export http_proxy=http://127.0.0.1:33210)",
+      "Bash(export https_proxy=http://127.0.0.1:33210)",
+      "Bash(for file in 3d.md animations.md assets.md audio.md calculate-metadata.md can-decode.md charts.md compositions.md display-captions.md extract-frames.md fonts.md get-audio-duration.md get-video-dimensions.md get-video-duration.md gifs.md images.md import-srt-captions.md lottie.md maps.md measuring-dom-nodes.md measuring-text.md parameters.md sequencing.md tailwind.md text-animations.md timing.md transcribe-captions.md transitions.md transparent-videos.md trimming.md videos.md)",
+      "Bash(do echo \"Downloading $file...\")",
+      "Bash(done)",
+      "Bash(for file in charts-bar-chart.tsx text-animations-typewriter.tsx text-animations-word-highlight.tsx)",
+      "Bash(tree:*)",
+      "Bash(ls:*)",
+      "Bash(git sparse-checkout:*)",
+      "Bash(npm install:*)",
+      "Bash(node scripts/generate-icons.js:*)",
+      "Bash(dir:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}

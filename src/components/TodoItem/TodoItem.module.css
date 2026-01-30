@@ -1,0 +1,196 @@
+.todoItem {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 4px solid;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.todoItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.todoItem:hover {
+  transform: translateX(8px) scale(1.01);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+.todoItem.removing {
+  animation: slideOut 0.3s ease forwards;
+}
+
+.todoItem.completed {
+  opacity: 0.5;
+}
+
+.todoItem.completed .todoText {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todoItem.completed .checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+  appearance: none;
+  border: 2px solid var(--glass-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox::after {
+  content: '✓';
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s ease;
+}
+
+.checkbox:checked::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox:checked {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: 0 0 15px rgba(0, 245, 160, 0.4);
+}
+
+.checkbox:hover {
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+.todoText {
+  flex: 1;
+  font-size: 16px;
+  color: var(--text-primary);
+  word-break: break-word;
+  transition: all 0.3s ease;
+  line-height: 1.5;
+}
+
+.priorityBadge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #0a0a0f;
+  font-weight: 700;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.deleteBtn {
+  padding: 10px 16px;
+  background: rgba(255, 71, 87, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(255, 71, 87, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.deleteBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--danger);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.deleteBtn:hover {
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+}
+
+.deleteBtn:hover::before {
+  opacity: 1;
+}
+
+.deleteBtn:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 480px) {
+  .todoItem {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .todoText {
+    font-size: 14px;
+  }
+
+  .priorityBadge {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .deleteBtn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

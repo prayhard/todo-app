@@ -1,0 +1,61 @@
+.filterContainer {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.filterBtn {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.filterBtn:hover {
+  color: var(--text-primary);
+}
+
+.filterBtn.active {
+  color: white;
+  font-weight: 600;
+}
+
+.filterBtn.active[data-filter="all"] {
+  background: linear-gradient(135deg, var(--primary-glow), var(--tertiary-glow));
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.filterBtn.active[data-filter="active"] {
+  background: linear-gradient(135deg, var(--warning), #ff9800);
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.filterBtn.active[data-filter="completed"] {
+  background: linear-gradient(135deg, var(--success), #00c853);
+  box-shadow: 0 4px 15px rgba(0, 245, 160, 0.3);
+}
+
+@media (max-width: 480px) {
+  .filterContainer {
+    flex-wrap: wrap;
+  }
+
+  .filterBtn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
